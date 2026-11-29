@@ -1,0 +1,10 @@
+# Netlify settings for this branch: the second redesign lives in redesign-v2/.
+# The original site on main has no netlify.toml and is not affected.
+[build]
+  base = "redesign-v2"
+  command = "npm run build"
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NEXT_TELEMETRY_DISABLED = "1"

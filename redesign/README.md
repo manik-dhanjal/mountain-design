@@ -48,6 +48,11 @@ colours and type sizes in the `:root` block of `app/globals.css`.
 records each photo's size and main colour, and the pages reserve the right space before it loads.
 Photos that need a different crop on phones are listed under `crops` in `scripts/build-images.mjs`.
 
+**The home banner** always shows the whole cottage, above the fold, on any screen. `.hero-photo` in
+`app/globals.css` records where the cottage sits in the photo (and in its phone crop); the banner's height,
+width and the photo's position are worked out from that. If you change the banner photo, update those numbers
+and the phone crop box in `scripts/build-images.mjs`.
+
 ## Design
 
 - **Colours.** The brand's own navy (`#0e223f`) and yellow (`#ffd936`) from the old site and the press advertisement,
@@ -99,4 +104,5 @@ Canonical links and the sitemap use Netlify's `URL`; set `SITE_URL` once a custo
 - **WhatsApp.** If +91 98990 04090 is on WhatsApp, a "Message us" link (`https://wa.me/919899004090`) is a
   one-line addition to the header menu and the contact page.
 - The weather card on the home banner uses [Open-Meteo](https://open-meteo.com) (free, no key) with the coordinates in `data/site.js`,
-  and refreshes every 15 minutes. It stays hidden if the weather service does not answer.
+  and refreshes every 15 minutes. On big screens it floats over the trees beside the cottage; on phones and short
+  screens it is a band under the photo. It is left out if the weather service does not answer.

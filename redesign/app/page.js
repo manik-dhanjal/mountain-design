@@ -21,9 +21,11 @@ export default function Home() {
     <>
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-photo">
-          <Picture name="dsc04209-hdr-1" alt="A Dak Bungalow cottage lit up at dusk among the pines" priority
-            sizes="100vw" crop="portrait" cropSizes="100vw" />
-          <WeatherCard />
+          <div className="hero-frame">
+            <Picture name="dsc04209-hdr-1" alt="A Dak Bungalow cottage lit up at dusk among the pines" priority
+              sizes="(min-width: 600px) and (orientation: portrait) 150vw, 100vw" crop="phone" cropSizes="100vw" />
+            <WeatherCard />
+          </div>
         </div>
         <div className="wrap grid hero-text">
           <h1 id="hero-title" className="h1">A quiet hamlet of six cottages, on a road going nowhere important.</h1>
@@ -76,7 +78,7 @@ export default function Home() {
 
       <section className="section hamlet" aria-labelledby="hamlet-title" style={{ paddingTop: 0 }}>
         <div className="hamlet-photo">
-          <Picture name="dji-0222" alt="A cottage on the terraces at sunrise, seen from the air" sizes="100vw" crop="portrait" />
+          <Picture name="dji-0222" alt="A cottage on the terraces at sunrise, seen from the air" sizes="100vw" crop="phone" />
         </div>
         <div className="wrap grid hamlet-text">
           <h2 id="hamlet-title" className="h2">Six cottages, where twelve could be made</h2>
@@ -116,27 +118,26 @@ export default function Home() {
       </section>
 
       <section className="section work" aria-labelledby="work-title">
-        <div className="wrap grid">
+        {/* On wide screens the button sits in the left column under the intro; on phones it follows the list. */}
+        <div className="wrap grid work-grid">
           <div className="work-head">
             <h2 id="work-title" className="h2">Born of the mountains</h2>
             <p>Mountain Design &amp; Build designs and builds in the hills of Uttarakhand, from resorts to family homes. The Dak Bungalows are our own project, designed and built by us.</p>
           </div>
-          <div className="work-body">
-            <ul className="work-list">
-              {projects.map(p => (
-                <li key={p.id} className="work-item">
-                  {p.photos[0]
-                    ? <Picture name={p.photos[0]} alt="" sizes="112px" />
-                    : <span className="no-photo"><img src="/brand/mark-navy.svg" alt="" width="174" height="231" loading="lazy" /></span>}
-                  <div>
-                    <h3>{p.name}</h3>
-                    <p>{p.brief}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-            <Link className="btn btn-outline work-more" href="/our-work/">See our work</Link>
-          </div>
+          <ul className="work-list">
+            {projects.map(p => (
+              <li key={p.id} className="work-item">
+                {p.photos[0]
+                  ? <Picture name={p.photos[0]} alt="" sizes="112px" />
+                  : <span className="no-photo"><img src="/brand/mark-navy.svg" alt="" width="174" height="231" loading="lazy" /></span>}
+                <div>
+                  <h3>{p.name}</h3>
+                  <p>{p.brief}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p className="work-more"><Link className="btn btn-outline" href="/our-work/">See our work</Link></p>
         </div>
       </section>
 

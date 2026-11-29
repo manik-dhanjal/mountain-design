@@ -57,7 +57,7 @@ export function PageHead({ title, lead, photo, alt = '', children }) {
     <>
       {photo && (
         <div className="page-photo">
-          <Picture name={photo} alt={alt} priority sizes="100vw" crop={image(photo).crops?.portrait ? 'portrait' : undefined} imgClassName="cover" />
+          <Picture name={photo} alt={alt} priority sizes="100vw" crop={image(photo).crops?.phone ? 'phone' : undefined} imgClassName="cover" />
         </div>
       )}
       <div className={`wrap page-head ${photo ? '' : 'page-head--plain'}`}>

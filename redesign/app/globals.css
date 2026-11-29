@@ -197,47 +197,89 @@ button { cursor: pointer; }
 
 /* ---------- Home: hero ---------- */
 
-.hero-photo { position: relative; }
-.hero-photo img { width: 100%; }
+/* The banner shows the whole cottage, roof to porch, with room around it, on any screen, and keeps it
+   above the fold. Each version of the photo says its shape (--ratio, width / height) and where the
+   cottage sits in it, as fractions of the photo: its centre (--cx, --cy) and height (--ch).
+   Height: the preferred shape (--fit), kept within the room under the header and never narrower
+   than --narrowest, which keeps both sides of the cottage in view.
+   Width: full width while the cottage still fits with at least 8px above and below
+   it; past that (wide, short screens) the photo stops at the width that leaves 18px, centred on navy
+   with its side edges fading into it, so the navy bands are never thinner than about 24px.
+   The photo is then placed so the cottage sits in the middle of what shows below the scalloped trim. */
+.hero-photo {
+  container-type: inline-size; background: var(--navy);
+  /* Phones: a crop with the cottage in the middle */
+  --ratio: 1.1; --cx: .5; --cy: .5; --ch: .7; --fit: 1.1; --narrowest: 1.1;
+  --room: calc(100svh - var(--eave-h));
+  --h: min(100cqw / var(--narrowest), max(180px, min(var(--room), max(clamp(320px, 72svh, 900px), 100cqw / var(--fit)))));
+  --snug: calc((var(--h) - var(--scallop) - 16px) * var(--ratio) / var(--ch));
+  --easy: calc((var(--h) - var(--scallop) - 36px) * var(--ratio) / var(--ch));
+  --frame-w: min(100cqw, var(--easy) + max(0px, var(--snug) - 100cqw) * 999);
+  /* The photo's size once it covers the frame */
+  --dw: max(var(--frame-w), var(--h) * var(--ratio));
+  --dh: max(var(--h), var(--frame-w) / var(--ratio));
+}
+@media (min-width: 600px) {
+  /* The full photo: the cottage spans 4.5% to 62% across and 22.5% to 86% down */
+  .hero-photo { --ratio: 1.5; --cx: .3325; --cy: .5425; --ch: .635; --fit: 2.08; --narrowest: 1; }
+}
+.hero-frame { position: relative; width: var(--frame-w); margin-inline: auto; }
+.hero-frame img {
+  width: 100%; height: var(--h); object-fit: cover;
+  object-position:
+    clamp(var(--frame-w) - var(--dw), var(--frame-w) / 2 - var(--dw) * var(--cx), 0px)
+    clamp(var(--h) - var(--dh), (var(--h) + var(--scallop)) / 2 - var(--dh) * var(--cy), 0px);
+}
+.hero-frame::after {
+  --fade: clamp(0px, min((100cqw - var(--frame-w)) * .75, var(--frame-w) * .03), 72px);
+  content: ''; position: absolute; inset: 0 0 auto; height: var(--h); pointer-events: none;
+  background: linear-gradient(90deg, var(--navy), #0e223f00 var(--fade) calc(100% - var(--fade)), var(--navy));
+}
 
-/* Live weather on the banner: a navy pane over the photo. */
+/* Live weather at Mauna. Under 900px wide, or on short screens, it is a navy band under the photo,
+   so it never covers the cottage. On bigger screens it floats over the trees at the top right. */
 .weather-card {
-  position: absolute; left: var(--gutter); bottom: 16px; z-index: 1;
-  display: grid; gap: 2px; min-width: 200px; padding: 12px 16px 10px;
-  border: 1px solid rgb(255 255 255 / .16); border-radius: 8px;
-  background: rgb(14 34 63 / .74); -webkit-backdrop-filter: blur(10px) saturate(1.2); backdrop-filter: blur(10px) saturate(1.2);
-  color: var(--white); font-family: var(--sans); --focus: var(--yellow);
-  animation: weather-in .4s ease-out both;
+  display: grid; grid-template-columns: auto 1fr; grid-template-areas: 'place credit' 'now more';
+  gap: 2px 16px; align-items: center; padding: 12px var(--gutter) 14px;
+  background: var(--navy); color: var(--white); font-family: var(--sans); --focus: var(--yellow);
 }
 .weather-card p { margin: 0; }
-.weather-place { font: 500 .8125rem/1.3 var(--sans); color: #d6dbe4; }
-.weather-now { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 10px; }
+.weather-place { grid-area: place; font: 500 .8125rem/1.3 var(--sans); color: #d6dbe4; }
+.weather-now { grid-area: now; min-height: 40px; display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 10px; }
 .weather-icon { width: 34px; height: 34px; color: var(--yellow); }
 .weather-temp { font: 600 2.5rem/1 var(--sans); font-stretch: 78%; font-variant-numeric: lining-nums tabular-nums; }
 .weather-temp span { margin-left: 1px; font-size: .5em; font-weight: 500; vertical-align: .9em; }
 .weather-words { font: 500 1rem/1.25 var(--sans); }
-.weather-more { display: flex; flex-wrap: wrap; gap: 2px 14px; font: 400 .875rem/1.4 var(--sans); color: #d6dbe4; }
-.weather-credit { margin-top: 4px; font: 400 .6875rem/1.3 var(--sans); color: #aab4c4; text-decoration: none; }
+.weather-card[data-state='loading'] .weather-words { color: #aab4c4; }
+.weather-more { grid-area: more; display: grid; justify-items: end; text-align: right; font: 400 .875rem/1.4 var(--sans); color: #d6dbe4; }
+.weather-credit { grid-area: credit; justify-self: end; font: 400 .6875rem/1.3 var(--sans); color: #aab4c4; text-decoration: none; }
 .weather-credit:hover { text-decoration: underline; }
 @keyframes weather-in { from { opacity: 0; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .weather-card { animation: none; } }
-@media (min-width: 900px) {
-  .weather-card { top: calc(var(--scallop) + 28px); right: max(var(--gutter), (100% - var(--max)) / 2); bottom: auto; left: auto;
-    min-width: 236px; padding: 16px 20px 12px; }
+@media (min-width: 900px) and (min-height: 521px) {
+  .weather-card {
+    position: absolute; z-index: 1; top: calc(var(--scallop) + 28px); right: max(var(--gutter), (100% - var(--max)) / 2);
+    grid-template-columns: none; grid-template-areas: none; gap: 2px; align-items: stretch;
+    min-width: 236px; padding: 16px 20px 12px; border: 1px solid rgb(255 255 255 / .16); border-radius: 8px;
+    background: rgb(14 34 63 / .74); -webkit-backdrop-filter: blur(10px) saturate(1.2); backdrop-filter: blur(10px) saturate(1.2);
+    animation: weather-in .4s ease-out both;
+  }
+  .weather-card > * { grid-area: auto; }
+  .weather-card[data-state='loading'] { visibility: hidden; animation: none; }
+  .weather-now { min-height: 0; }
   .weather-icon { width: 40px; height: 40px; }
   .weather-temp { font-size: 3rem; }
+  .weather-more { display: flex; flex-wrap: wrap; gap: 2px 14px; text-align: left; }
+  .weather-credit { justify-self: start; margin-top: 4px; }
 }
+@media (prefers-reduced-motion: reduce) { .weather-card { animation: none; } }
+
 .hero-text { padding: 32px 0 var(--section); }
 .hero-text .h1 { max-width: 15ch; }
 .hero-aside { margin-top: 22px; }
 .hero-aside p { max-width: 36ch; color: var(--muted); }
 .hero-aside .actions { margin-top: 26px; }
 
-@media (min-width: 600px) {
-  .hero-photo img { height: clamp(380px, 72vh, 900px); object-fit: cover; object-position: 38% 45%; }
-}
 @media (min-width: 900px) {
-  .hero-photo img { object-position: 50% 42%; }
   .hero-text { padding-top: 56px; align-items: end; }
   .hero-text .h1 { grid-column: 1 / span 8; }
   .hero-aside { grid-column: 9 / span 4; margin: 0; padding-bottom: .4em; }
@@ -343,11 +385,15 @@ button { cursor: pointer; }
 .work-item .no-photo img { width: 46px; height: auto; object-fit: contain; }
 .work-item h3 { font: 400 1.375rem/1.25 var(--serif); }
 .work-item p { margin: 4px 0 0; font: 400 .9375rem/1.5 var(--sans); color: var(--muted); }
-.work-more { margin-top: 36px; }
+.work-more { margin: 36px 0 0; }
 
+/* Two columns: the intro with its button on the left, the list on the right. The list spans both
+   rows and the second row takes up the slack, so the button stays right under the intro. */
 @media (min-width: 900px) {
-  .work-head { grid-column: 1 / span 5; }
-  .work-body { grid-column: 7 / span 6; }
+  .work-grid { grid-template-rows: auto 1fr; }
+  .work-head { grid-column: 1 / span 5; grid-row: 1; margin-bottom: 0; }
+  .work-list { grid-column: 7 / span 6; grid-row: 1 / span 2; }
+  .work-more { grid-column: 1 / span 5; grid-row: 2; align-self: start; margin-top: 30px; }
 }
 
 /* ---------- Location ---------- */

@@ -44,6 +44,7 @@ const round = n => Math.round(n)
 
 export default function WeatherCard() {
   const [data, setData] = useState(null)
+  const [failed, setFailed] = useState(false)
 
   useEffect(() => {
     const params = new URLSearchParams({
@@ -55,23 +56,49 @@ export default function WeatherCard() {
       timezone: 'Asia/Kolkata',
     })
     const controller = new AbortController()
+    let misses = 0
+    let retry
     const load = () => fetch(`https://api.open-meteo.com/v1/forecast?${params}`, { signal: controller.signal })
       .then(res => (res.ok ? res.json() : null))
-      .then(json => json?.current && setData(json))
-      .catch(() => {})
+      .then(json => {
+        if (!json?.current) throw new Error('No reading')
+        misses = 0
+        setData(json)
+      })
+      .catch(err => {
+        if (err.name === 'AbortError') return
+        // A dropped request gets one more try a few seconds later before the card gives up.
+        if (++misses === 1) retry = setTimeout(load, 4000)
+        else setFailed(true)
+      })
     load()
     const timer = setInterval(load, 15 * 60 * 1000) // refresh every 15 minutes while the page is open
-    return () => { controller.abort(); clearInterval(timer) }
+    return () => { controller.abort(); clearInterval(timer); clearTimeout(retry) }
   }, [])
 
-  if (!data) return null
+  // Until the first reading arrives, a placeholder holds the space (it only shows on phones, where the
+  // card sits under the photo). If the first request fails, the card goes away; a later failed refresh
+  // keeps the last reading.
+  if (!data && failed) return null
+  const label = `Weather in ${weather.place} right now`
+  const credit = <a className="weather-credit" href="https://open-meteo.com/" target="_blank" rel="noreferrer">Weather data by Open-Meteo</a>
+  if (!data) {
+    return (
+      <aside className="weather-card" data-state="loading" aria-label={label}>
+        <p className="weather-place">{weather.place}, right now</p>
+        <div className="weather-now"><p className="weather-words">Checking the weather</p></div>
+        {credit}
+      </aside>
+    )
+  }
+
   const { current, daily } = data
   const [words, kind] = describe(current.weather_code)
   const high = daily?.temperature_2m_max?.[0]
   const low = daily?.temperature_2m_min?.[0]
 
   return (
-    <aside className="weather-card" aria-label={`Weather in ${weather.place} right now`}>
+    <aside className="weather-card" data-state="ready" aria-label={label}>
       <p className="weather-place">{weather.place}, right now</p>
       <div className="weather-now">
         <svg className="weather-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"
@@ -82,10 +109,10 @@ export default function WeatherCard() {
         <p className="weather-words">{words}</p>
       </div>
       <p className="weather-more">
-        Feels like {round(current.apparent_temperature)}°
+        <span>Feels like {round(current.apparent_temperature)}°</span>
         {high != null && low != null && <span>High {round(high)}° Low {round(low)}°</span>}
       </p>
-      <a className="weather-credit" href="https://open-meteo.com/" target="_blank" rel="noreferrer">Weather data by Open-Meteo</a>
+      {credit}
     </aside>
   )
 }

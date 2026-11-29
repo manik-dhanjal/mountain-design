@@ -4,7 +4,7 @@
 //   node scripts/build-images.mjs          (runs before `next build` and `next dev`)
 //
 // Each photo becomes WebP files at several widths plus two JPEG fallbacks.
-// Photos listed in `crops` also get an art-directed crop (used on phones).
+// Photos listed in `crops` also get an art-directed crop for phones.
 // Files that are already up to date are skipped, so re-runs are quick.
 
 import { mkdir, readdir, stat, writeFile } from 'node:fs/promises'
@@ -22,14 +22,16 @@ const JPEG_WIDTHS = [800, 1600]
 // Banner photos are shown full width, so they get a higher WebP quality than the rest (74).
 const quality = { 'dsc04209-hdr-1': 86, 'dji-0191-copy31': 84 }
 
-// Art-directed crops: aspect is width / height, x and y (0 to 1) say where to centre the crop.
+// Art-directed crops, used on phones (under 600px). Either aspect (width / height) with x and y
+// (0 to 1) saying where to centre the crop, or box: [left, top, width, height] as fractions of the photo.
 const crops = {
-  'dji-0225': { portrait: { aspect: 4 / 5, x: 0.2, y: 0.5 } },
-  'dji-0191-copy31': { portrait: { aspect: 4 / 5, x: 0.5, y: 0.45 } },
-  'dsc04209-hdr-1': { portrait: { aspect: 4 / 5, x: 0.36, y: 0.5 } },
-  'dji-0222': { portrait: { aspect: 4 / 5, x: 0.3, y: 0.5 } },
-  'picture-11': { portrait: { aspect: 4 / 5, x: 0.5, y: 0.5 } },
-  'img-8741-1': { portrait: { aspect: 4 / 5, x: 0.5, y: 0.55 } },
+  'dji-0225': { phone: { aspect: 4 / 5, x: 0.2, y: 0.5 } },
+  'dji-0191-copy31': { phone: { aspect: 4 / 5, x: 0.5, y: 0.45 } },
+  // Home banner: the whole cottage (it sits at x 4.5 to 62% and y 22.5 to 86% of the photo) with room around it.
+  'dsc04209-hdr-1': { phone: { box: [0, 0.089, 0.665, 0.907] } },
+  'dji-0222': { phone: { aspect: 4 / 5, x: 0.3, y: 0.5 } },
+  'picture-11': { phone: { aspect: 4 / 5, x: 0.5, y: 0.5 } },
+  'img-8741-1': { phone: { aspect: 4 / 5, x: 0.5, y: 0.55 } },
 }
 
 const slugOf = file => file.replace(/\.[^.]+$/, '').toLowerCase()
@@ -79,10 +81,18 @@ async function processFile(file) {
   const entry = { w: width, h: height, color: hex([dominant.r, dominant.g, dominant.b]), ...(await writeVariants(image, slug, width, sourceTime, q)) }
 
   for (const [name, c] of Object.entries(crops[slug] ?? {})) {
-    let cw = width, ch = Math.round(width / c.aspect)
-    if (ch > height) { ch = height; cw = Math.round(height * c.aspect) }
-    const left = Math.round(Math.min(Math.max(c.x * width - cw / 2, 0), width - cw))
-    const top = Math.round(Math.min(Math.max(c.y * height - ch / 2, 0), height - ch))
+    let left, top, cw, ch
+    if (c.box) {
+      [left, top, cw, ch] = c.box.map((v, i) => Math.round(v * (i % 2 ? height : width)))
+      cw = Math.min(cw, width - left)
+      ch = Math.min(ch, height - top)
+    } else {
+      cw = width
+      ch = Math.round(width / c.aspect)
+      if (ch > height) { ch = height; cw = Math.round(height * c.aspect) }
+      left = Math.round(Math.min(Math.max(c.x * width - cw / 2, 0), width - cw))
+      top = Math.round(Math.min(Math.max(c.y * height - ch / 2, 0), height - ch))
+    }
     const cropped = sharp(await image.clone().extract({ left, top, width: cw, height: ch }).toBuffer())
     entry.crops ??= {}
     entry.crops[name] = { w: cw, h: ch, ...(await writeVariants(cropped, `${slug}--${name}`, cw, sourceTime, q)) }

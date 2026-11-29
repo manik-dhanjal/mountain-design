@@ -1,0 +1,10 @@
+# The redesigned site lives in /redesign (the original site's files at the root are untouched).
+# With this file, a Netlify project connected to this branch builds the new site without extra settings.
+[build]
+  base = "redesign"
+  command = "npm run build"
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NEXT_TELEMETRY_DISABLED = "1"

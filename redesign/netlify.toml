@@ -1,0 +1,9 @@
+# Netlify settings for the new site (this folder).
+# Deploying from the repository root uses ../netlify.toml instead, which points here.
+[build]
+  command = "npm run build"   # builds the photos, then renders every page to static HTML
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NEXT_TELEMETRY_DISABLED = "1"

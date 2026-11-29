@@ -64,8 +64,8 @@ The new site always says *The Dak Bungalows at Mauna* so search engines and peop
 
 ## 3. What this meant for the design
 
-1. **Lead with the place and the line.** The first screen is the hamlet at sunrise and "A quiet hamlet of six
-   cottages, on a road going nowhere important." No slider.
+1. **Lead with the place and the line.** The first screen is a cottage at dusk, with the live weather at Mauna,
+   and "A quiet hamlet of six cottages, on a road going nowhere important." No slider.
 2. **Answer the buyer's questions in order:** what it is, what you get (schedule of accommodation, floor plans with
    room sizes), what it is like inside (a room-by-room walk), where it is and how to get there, who built it,
    questions, and how to visit.

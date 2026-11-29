@@ -197,7 +197,36 @@ button { cursor: pointer; }
 
 /* ---------- Home: hero ---------- */
 
+.hero-photo { position: relative; }
 .hero-photo img { width: 100%; }
+
+/* Live weather on the banner: a navy pane over the photo. */
+.weather-card {
+  position: absolute; left: var(--gutter); bottom: 16px; z-index: 1;
+  display: grid; gap: 2px; min-width: 200px; padding: 12px 16px 10px;
+  border: 1px solid rgb(255 255 255 / .16); border-radius: 8px;
+  background: rgb(14 34 63 / .74); -webkit-backdrop-filter: blur(10px) saturate(1.2); backdrop-filter: blur(10px) saturate(1.2);
+  color: var(--white); font-family: var(--sans); --focus: var(--yellow);
+  animation: weather-in .4s ease-out both;
+}
+.weather-card p { margin: 0; }
+.weather-place { font: 500 .8125rem/1.3 var(--sans); color: #d6dbe4; }
+.weather-now { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 10px; }
+.weather-icon { width: 34px; height: 34px; color: var(--yellow); }
+.weather-temp { font: 600 2.5rem/1 var(--sans); font-stretch: 78%; font-variant-numeric: lining-nums tabular-nums; }
+.weather-temp span { margin-left: 1px; font-size: .5em; font-weight: 500; vertical-align: .9em; }
+.weather-words { font: 500 1rem/1.25 var(--sans); }
+.weather-more { display: flex; flex-wrap: wrap; gap: 2px 14px; font: 400 .875rem/1.4 var(--sans); color: #d6dbe4; }
+.weather-credit { margin-top: 4px; font: 400 .6875rem/1.3 var(--sans); color: #aab4c4; text-decoration: none; }
+.weather-credit:hover { text-decoration: underline; }
+@keyframes weather-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .weather-card { animation: none; } }
+@media (min-width: 900px) {
+  .weather-card { top: calc(var(--scallop) + 28px); right: max(var(--gutter), (100% - var(--max)) / 2); bottom: auto; left: auto;
+    min-width: 236px; padding: 16px 20px 12px; }
+  .weather-icon { width: 40px; height: 40px; }
+  .weather-temp { font-size: 3rem; }
+}
 .hero-text { padding: 32px 0 var(--section); }
 .hero-text .h1 { max-width: 15ch; }
 .hero-aside { margin-top: 22px; }
@@ -205,10 +234,10 @@ button { cursor: pointer; }
 .hero-aside .actions { margin-top: 26px; }
 
 @media (min-width: 600px) {
-  .hero-photo img { height: clamp(380px, 68vh, 860px); object-fit: cover; object-position: 30% 58%; }
+  .hero-photo img { height: clamp(380px, 72vh, 900px); object-fit: cover; object-position: 38% 45%; }
 }
 @media (min-width: 900px) {
-  .hero-photo img { object-position: 50% 58%; }
+  .hero-photo img { object-position: 50% 42%; }
   .hero-text { padding-top: 56px; align-items: end; }
   .hero-text .h1 { grid-column: 1 / span 8; }
   .hero-aside { grid-column: 9 / span 4; margin: 0; padding-bottom: .4em; }
@@ -298,9 +327,6 @@ button { cursor: pointer; }
 }
 .mornings-text .h2 { margin-bottom: 20px; }
 .mornings-text p { max-width: 42ch; color: #d6dbe4; }
-.weather { margin-top: 28px; font: 400 1.0625rem/1.5 var(--sans); color: var(--white) !important; }
-.weather strong { font-weight: 600; }
-.weather a { display: block; margin-top: 6px; font-size: .8125rem; color: #aab4c4; }
 
 @media (min-width: 900px) {
   .mornings-grid { grid-template-columns: 7fr 4fr; align-items: end; gap: var(--gutter); }

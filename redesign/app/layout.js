@@ -45,7 +45,7 @@ export const metadata = {
     siteName: site.name,
     title: 'The Dak Bungalows, Mauna',
     description,
-    images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'The hamlet at Mauna on its terraces at sunrise' }],
+    images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'A Dak Bungalow cottage lit up at dusk among the pines' }],
     locale: 'en_IN',
   },
   twitter: { card: 'summary_large_image' },

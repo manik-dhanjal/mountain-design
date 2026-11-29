@@ -47,7 +47,7 @@ export default function DakBungalows() {
   const plans = floors.map(f => ({ ...f, plan: toClient(f.plan) }))
   return (
     <>
-      <PageHead title="The Dak Bungalows" photo="dsc04209-hdr-1" alt="A cottage lit up at dusk among the pines"
+      <PageHead title="The Dak Bungalows" photo="dji-0191-copy31" alt="A cottage on the green terraces under a blue sky, seen from the air"
         lead="Six cottages at Mauna, in the Kumaon hills, after the dak bungalows of the old hill roads." />
 
       <section className="section" style={{ paddingTop: 0 }} aria-label="About the cottages">

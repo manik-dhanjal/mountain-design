@@ -2,7 +2,7 @@ import Link from 'next/link'
 import Picture from '@/components/Picture'
 import Schedule from '@/components/Schedule'
 import MistVideo from '@/components/MistVideo'
-import Weather from '@/components/Weather'
+import WeatherCard from '@/components/WeatherCard'
 import { Location, VisitCta } from '@/components/Sections'
 import { projects } from '@/data/projects'
 import { image } from '@/lib/images'
@@ -21,8 +21,9 @@ export default function Home() {
     <>
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-photo">
-          <Picture name="dji-0225" alt="The hamlet at Mauna on its terraces at sunrise, with mist in the valley" priority
+          <Picture name="dsc04209-hdr-1" alt="A Dak Bungalow cottage lit up at dusk among the pines" priority
             sizes="100vw" crop="portrait" cropSizes="100vw" />
+          <WeatherCard />
         </div>
         <div className="wrap grid hero-text">
           <h1 id="hero-title" className="h1">A quiet hamlet of six cottages, on a road going nowhere important.</h1>
@@ -110,7 +111,6 @@ export default function Home() {
           <div className="mornings-text">
             <h2 id="mornings-title" className="h2">Mornings in Mauna</h2>
             <p>Mist in the valley and, on a clear day, the snows above it.</p>
-            <Weather />
           </div>
         </div>
       </section>

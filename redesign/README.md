@@ -6,7 +6,7 @@ its text, photos and brand were the starting point.
 
 Built with [Next.js](https://nextjs.org) 16 and React 19 as a static export: every page is rendered to plain HTML
 at build time. Only a few small pieces run in the browser: the phone menu, the gallery and floor-plan viewer,
-the enquiry form, the mist video and the live weather line.
+the enquiry form, the mist video and the live weather card on the home banner.
 
 ```bash
 cd redesign
@@ -28,7 +28,7 @@ app/                  one folder per page
   thanks/             /thanks/             shown after an enquiry sent without JavaScript
   layout.js           header, footer, fonts and site-wide metadata
   globals.css         all styles, mobile first (colours and sizes at the top)
-components/           Header, Footer, Picture, Gallery, Lightbox, FloorPlans, EnquiryForm, Schedule, Weather, MistVideo, Sections
+components/           Header, Footer, Picture, Gallery, Lightbox, FloorPlans, EnquiryForm, Schedule, WeatherCard, MistVideo, Sections
 data/
   site.js             phone, email, address, links, menu, form settings
   cottage.js          schedule of accommodation, floors and room sizes, photo captions, the founder's note, questions
@@ -72,10 +72,9 @@ arrive from then on.
 
 ## Deploying on Netlify
 
-Live at **https://mountain-design-redesign.netlify.app** (Netlify project `mountain-design-redesign`).
-That first deploy was made by uploading this folder, so the project is not linked to Git yet and a push will not
-redeploy it. To deploy on every push, link the project to this repository in Netlify with the settings below.
-The original site stays on the `mountain-design` project.
+Live at **https://mountain-design-redesign.netlify.app** (Netlify project `mountain-design-redesign`), linked to
+this repository's `redesign` branch: every push to that branch builds and publishes the site.
+The original site stays on the `mountain-design` project, which deploys from `main`.
 
 Settings (already in `netlify.toml` here and at the repository root):
 
@@ -99,4 +98,5 @@ Canonical links and the sitemap use Netlify's `URL`; set `SITE_URL` once a custo
   Mauna gram panchayat with PIN 263138. Adjust it in `components/Sections.js` and `data/cottage.js` if the road distance differs.
 - **WhatsApp.** If +91 98990 04090 is on WhatsApp, a "Message us" link (`https://wa.me/919899004090`) is a
   one-line addition to the header menu and the contact page.
-- The weather line uses [Open-Meteo](https://open-meteo.com) (free, no key) with the coordinates in `data/site.js`.
+- The weather card on the home banner uses [Open-Meteo](https://open-meteo.com) (free, no key) with the coordinates in `data/site.js`,
+  and refreshes every 15 minutes. It stays hidden if the weather service does not answer.

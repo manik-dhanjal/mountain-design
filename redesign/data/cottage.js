@@ -42,7 +42,7 @@ export const floors = [
 
 // The photo essay on the Dak Bungalows page, in the order of a walk through the house.
 export const rooms = [
-  { photos: ['dsc04212-hdr1', 'dji-0191-copy31'], caption: 'Each cottage sits on the old terraces, among the pines, facing down the valley.' },
+  { photos: ['dsc04212-hdr1', 'dji-0225'], caption: 'Each cottage sits on the old terraces, among the pines, facing down the valley.' },
   { photos: ['dsc03973-hdr-copy1', 'dji-01911'], caption: 'Outside: Kumaoni stonework, timber posts and a red tin roof, in the manner of the old hill cottages.' },
   { photos: ['dsc04044-hdr', 'dsc04024-hdr'], caption: 'The verandah runs the width of the house under a timber ceiling, with the hills in front of it.' },
   { photos: ['dsc04098-hdr', 'dsc04053-hdr', 'dsc04047-hdr'], caption: 'A polished timber staircase climbs from the lobby to the living rooms, under a skylight in the roof.' },

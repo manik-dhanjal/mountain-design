@@ -81,13 +81,11 @@ export default function WeatherCard() {
   // keeps the last reading.
   if (!data && failed) return null
   const label = `Weather in ${weather.place} right now`
-  const credit = <a className="weather-credit" href="https://open-meteo.com/" target="_blank" rel="noreferrer">Weather data by Open-Meteo</a>
   if (!data) {
     return (
       <aside className="weather-card" data-state="loading" aria-label={label}>
         <p className="weather-place">{weather.place}, right now</p>
         <div className="weather-now"><p className="weather-words">Checking the weather</p></div>
-        {credit}
       </aside>
     )
   }
@@ -112,7 +110,6 @@ export default function WeatherCard() {
         <span>Feels like {round(current.apparent_temperature)}°</span>
         {high != null && low != null && <span>High {round(high)}° Low {round(low)}°</span>}
       </p>
-      {credit}
     </aside>
   )
 }

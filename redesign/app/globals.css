@@ -239,7 +239,7 @@ button { cursor: pointer; }
 /* Live weather at Mauna. Under 900px wide, or on short screens, it is a navy band under the photo,
    so it never covers the cottage. On bigger screens it floats over the trees at the top right. */
 .weather-card {
-  display: grid; grid-template-columns: auto 1fr; grid-template-areas: 'place credit' 'now more';
+  display: grid; grid-template-columns: auto 1fr; grid-template-areas: 'place place' 'now more';
   gap: 2px 16px; align-items: center; padding: 12px var(--gutter) 14px;
   background: var(--navy); color: var(--white); font-family: var(--sans); --focus: var(--yellow);
 }
@@ -252,8 +252,6 @@ button { cursor: pointer; }
 .weather-words { font: 500 1rem/1.25 var(--sans); }
 .weather-card[data-state='loading'] .weather-words { color: #aab4c4; }
 .weather-more { grid-area: more; display: grid; justify-items: end; text-align: right; font: 400 .875rem/1.4 var(--sans); color: #d6dbe4; }
-.weather-credit { grid-area: credit; justify-self: end; font: 400 .6875rem/1.3 var(--sans); color: #aab4c4; text-decoration: none; }
-.weather-credit:hover { text-decoration: underline; }
 @keyframes weather-in { from { opacity: 0; } to { opacity: 1; } }
 @media (min-width: 900px) and (min-height: 521px) {
   .weather-card {
@@ -269,7 +267,6 @@ button { cursor: pointer; }
   .weather-icon { width: 40px; height: 40px; }
   .weather-temp { font-size: 3rem; }
   .weather-more { display: flex; flex-wrap: wrap; gap: 2px 14px; text-align: left; }
-  .weather-credit { justify-self: start; margin-top: 4px; }
 }
 @media (prefers-reduced-motion: reduce) { .weather-card { animation: none; } }
 
